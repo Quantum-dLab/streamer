@@ -1,0 +1,63 @@
+# Local dev infrastructure: Postgres + Redis + a self-hosted LiveKit SFU.
+#   docker compose -f infra/docker-compose.yml up
+#
+# LiveKit ports:
+#   7880  - WebSocket signaling + HTTP API (the browser connects here)
+#   7881  - TCP fallback for WebRTC
+#   7882  - UDP for WebRTC media
+#   8080  - WHIP ingress endpoint for OBS (host network)
+#   7885  - UDP for WHIP ingress WebRTC media (host network)
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: streaming
+      POSTGRES_PASSWORD: streaming
+      POSTGRES_DB: streaming
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U streaming']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6380:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml --node-ip 127.0.0.1
+    restart: unless-stopped
+    ports:
+      - '7880:7880'
+      - '7881:7881'
+      - '7882:7882/udp'
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+
+  ingress:
+    image: livekit/ingress:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      INGRESS_CONFIG_FILE: /etc/ingress.yaml
+    volumes:
+      - ./ingress.yaml:/etc/ingress.yaml:ro
+    depends_on:
+      - livekit
+      - redis
+
+volumes:
+  postgres_data:

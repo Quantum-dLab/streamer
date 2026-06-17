@@ -1,0 +1,11 @@
+# Development LiveKit Ingress config for OBS/WHIP. DO NOT use these keys in production.
+log_level: debug
+api_key: devkey
+api_secret: devsecret_change_me_at_least_32_chars_long
+ws_url: ws://127.0.0.1:7880
+redis:
+  address: 127.0.0.1:6380
+whip_port: 8080
+rtc_config:
+  udp_port: 7885
+  use_external_ip: false

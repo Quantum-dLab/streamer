@@ -1,0 +1,43 @@
+{
+  "name": "@streaming/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"no unit tests for @streaming/web yet\""
+  },
+  "dependencies": {
+    "@livekit/components-react": "2.9.21",
+    "@livekit/components-styles": "1.2.0",
+    "@radix-ui/react-avatar": "1.1.12",
+    "@radix-ui/react-dialog": "1.1.16",
+    "@radix-ui/react-slot": "1.2.5",
+    "@radix-ui/react-tabs": "1.1.14",
+    "@streaming/types": "workspace:*",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "livekit-client": "2.19.2",
+    "lucide-react": "1.18.0",
+    "next": "14.2.35",
+    "next-auth": "4.24.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "socket.io-client": "4.8.1",
+    "tailwind-merge": "2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "autoprefixer": "10.4.20",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.35",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.6.3"
+  }
+}

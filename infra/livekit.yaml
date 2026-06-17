@@ -1,0 +1,14 @@
+# Development LiveKit config. DO NOT use these keys in production.
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+redis:
+  address: redis:6379
+ingress:
+  whip_base_url: 'http://localhost:8080/whip'
+# API key/secret pairs the server will accept. Format is `key: secret`.
+# The backend signs tokens with the same pair (LIVEKIT_API_KEY / LIVEKIT_API_SECRET).
+keys:
+  devkey: devsecret_change_me_at_least_32_chars_long

@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DeliveryMode {
+  webrtc
+  hls
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  channels     Channel[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Channel {
+  id           String       @id @default(uuid())
+  slug         String       @unique
+  title        String
+  description  String?
+  deliveryMode DeliveryMode @default(webrtc)
+  liveKitRoom  String?
+  hlsUrl       String?
+  vodUrl       String?
+  isLive       Boolean      @default(false)
+  viewerCount  Int          @default(0)
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isLive])
+  @@index([slug])
+}
